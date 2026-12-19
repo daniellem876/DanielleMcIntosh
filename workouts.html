@@ -12,11 +12,6 @@
         .planner-head h1 { font-size: 40px; font-weight: 700; }
         .planner-head h1 span { color: var(--text-color); }
         .planner-head p { color: #bbb; margin-top: 8px; font-size: 15px; }
-        .sync-note {
-            max-width: 640px; margin: 14px auto 0; font-size: 13px; color: #999;
-            border: 1px solid #2a2a2a; border-radius: 10px; padding: 10px 14px; background: #0d0d0d;
-        }
-        .sync-note strong { color: var(--text-color); font-weight: 600; }
         .weekbar {
             display: flex; align-items: center; justify-content: center; gap: 14px;
             margin: 26px auto 6px; flex-wrap: wrap;
@@ -82,13 +77,6 @@
         }
         .add-form .save { background: var(--text-color); border: none; color: #000; font-weight: 600; }
         .add-form .cancel { background: transparent; border: 1px solid #3a3a3a; color: #ccc; }
-        .planner-foot { text-align: center; margin-top: 28px; }
-        .planner-foot button {
-            background: transparent; color: #fff; border: 1px solid var(--text-color);
-            border-radius: 999px; padding: 9px 20px; font-size: 14px; cursor: pointer; font-family: 'Rubik', sans-serif;
-        }
-        .planner-foot button:hover { background: var(--text-color); color: #000; }
-        .planner-foot p { color: #777; font-size: 12px; margin-top: 10px; }
         @media (max-width: 1000px) { .week { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 560px) {
             .week { grid-template-columns: 1fr; }
@@ -134,21 +122,11 @@
 
         <div class="planner-head" style="margin-top: 30px;">
             <p>Plan the week. Show up. Check it off.</p>
-            <div class="sync-note">
-                <strong>Solidcore synced:</strong> your booked [solidcore] classes are loaded above
-                from your class reservations (Capitol Hill). Classes you add yourself are saved
-                in this browser.
-            </div>
-        </div>
-
-        <div class="planner-foot">
-            <button id="resync" type="button">Re-sync Solidcore classes</button>
-            <p>Re-sync restores your booked Solidcore classes if any were removed here. It never deletes workouts you added.</p>
         </div>
     </section>
 
     <script>
-        // ---- Synced Solidcore bookings (from Danielle's class reservations) ----
+        // ---- Booked Solidcore classes ----
         const SOLIDCORE_SEED = [
             { id: 'sc-2026-11-18', date: '2026-11-18', time: '20:15', type: 'Solidcore', title: 'Signature50: Full Body', muscle: 'Full Body', detail: 'with Amina Moalin · Capitol Hill', source: 'solidcore', done: false },
             { id: 'sc-2026-11-21', date: '2026-11-21', time: '13:15', type: 'Solidcore', title: 'Signature50: Full Body', muscle: 'Full Body', detail: 'with Zainab Sajid · Capitol Hill', source: 'solidcore', done: false },
@@ -314,13 +292,6 @@
         document.getElementById('prevWeek').addEventListener('click', function () { weekOffset--; render(); });
         document.getElementById('nextWeek').addEventListener('click', function () { weekOffset++; render(); });
         document.getElementById('thisWeek').addEventListener('click', function () { weekOffset = 0; render(); });
-        document.getElementById('resync').addEventListener('click', function () {
-            const have = {};
-            entries.forEach(function (e) { have[e.id] = true; });
-            SOLIDCORE_SEED.forEach(function (s) { if (!have[s.id]) entries.push(Object.assign({}, s)); });
-            saveEntries();
-            render();
-        });
 
         const hamburger = document.querySelector('.hamburger');
         const navList = document.querySelector('nav ul');
