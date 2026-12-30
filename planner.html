@@ -66,35 +66,9 @@ form .row button{flex:1;border-radius:8px;padding:8px 0;font-size:13px;cursor:po
 input[type=file]{margin-top:8px;color:#ccc;font-size:13px}
 @media(max-width:1000px){.week{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.week{grid-template-columns:1fr}.planner-head h1{font-size:30px}}
-#pinGate{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-#pinGate .pin-card{border:1px solid #262626;border-radius:16px;background:#0b0b0b;padding:32px 28px;text-align:center;max-width:340px;width:100%}
-#pinGate h1{font-size:28px;margin-bottom:6px}#pinGate h1 span{color:var(--text-color)}
-#pinGate p{color:#999;font-size:14px;margin-bottom:20px}
-#pinDots{display:flex;gap:12px;justify-content:center;margin-bottom:22px}
-#pinDots span{width:14px;height:14px;border-radius:50%;border:2px solid #444}
-#pinDots span.filled{background:var(--text-color);border-color:var(--text-color)}
-.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pin-pad button{background:#161616;border:1px solid #333;color:#fff;border-radius:12px;padding:16px 0;font-size:20px;cursor:pointer;font-family:'Rubik',sans-serif}
-.pin-pad button:hover{border-color:var(--text-color);color:var(--text-color)}
-#pinError{color:#ff7b7b;font-size:13px;min-height:18px;margin-top:14px}
-body.locked header,body.locked .planner{visibility:hidden}
 </style>
 </head>
-<body class="locked">
-<div id="pinGate">
-<div class="pin-card">
-<h1>Planner</h1>
-<p>Enter your 4-digit PIN</p>
-<div id="pinDots"><span></span><span></span><span></span><span></span></div>
-<div class="pin-pad" id="pinPad">
-<button type="button" data-digit="1">1</button><button type="button" data-digit="2">2</button><button type="button" data-digit="3">3</button>
-<button type="button" data-digit="4">4</button><button type="button" data-digit="5">5</button><button type="button" data-digit="6">6</button>
-<button type="button" data-digit="7">7</button><button type="button" data-digit="8">8</button><button type="button" data-digit="9">9</button>
-<button type="button" data-digit="clear">C</button><button type="button" data-digit="0">0</button><button type="button" data-digit="back">&#9003;</button>
-</div>
-<div id="pinError"></div>
-</div>
-</div>
+<body>
 <header><div class="container"><nav>
 <div class="logo"><a href="index.html"><span>Danielle</span> McIntosh</a></div>
 <ul>
@@ -213,38 +187,6 @@ body.locked header,body.locked .planner{visibility:hidden}
 
 <div class="planner-head" style="margin-top:34px"><p>Plan the week. Show up. Check it off.</p></div>
 </section>
-<script>
-(function(){
- const PIN_HASH='2926a2731f4b312c08982cacf8061eb14bf65c1a87cc5d70e864e079c6220731';
- const gate=document.getElementById('pinGate');
- const dots=document.querySelectorAll('#pinDots span');
- const error=document.getElementById('pinError');
- let entered='';
- function unlock(){document.body.classList.remove('locked');gate.style.display='none';try{sessionStorage.setItem('plannerUnlocked','1')}catch(e){}}
- try{if(sessionStorage.getItem('plannerUnlocked')==='1'){unlock();return}}catch(e){}
- function renderDots(){dots.forEach((d,i)=>d.classList.toggle('filled',i<entered.length))}
- async function check(){
-  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(entered));
-  const hash=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-  if(hash===PIN_HASH)unlock();
-  else{error.textContent='Incorrect PIN. Try again.';entered='';renderDots()}
- }
- document.getElementById('pinPad').addEventListener('click',ev=>{
-  const btn=ev.target.closest('[data-digit]');if(!btn)return;
-  const d=btn.getAttribute('data-digit');error.textContent='';
-  if(d==='clear')entered='';
-  else if(d==='back')entered=entered.slice(0,-1);
-  else if(entered.length<4)entered+=d;
-  renderDots();
-  if(entered.length===4)check();
- });
- document.addEventListener('keydown',ev=>{
-  if(!document.body.classList.contains('locked'))return;
-  if(/^[0-9]$/.test(ev.key)&&entered.length<4){entered+=ev.key;renderDots();if(entered.length===4)check()}
-  else if(ev.key==='Backspace'){entered=entered.slice(0,-1);renderDots()}
- });
-})();
-</script>
 <script>
 const OLD_KEY='daniWorkoutPlanner.v1';
 const KEY='daniPlanner.v1';
