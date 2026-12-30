@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Planner</title>
+<style>
+.planner{padding:30px 20px 70px;max-width:1250px;margin:0 auto}
+.planner-head{text-align:center;margin-bottom:6px}
+.planner-head h1{font-size:40px;font-weight:700}
+.planner-head h1 span{color:var(--text-color)}
+.planner-head p{color:#bbb;margin-top:8px;font-size:15px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:24px 0 8px}
+.tabs button{background:transparent;color:#ccc;border:1px solid #333;border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer;font-family:'Rubik',sans-serif}
+.tabs button.active{background:var(--text-color);color:#000;border-color:var(--text-color);font-weight:600}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.card{border:1px solid #262626;border-radius:14px;background:#0b0b0b;padding:16px}
+.card h2{font-size:16px;margin-bottom:10px;color:#fff}
+.card h2 span{color:var(--text-color)}
+.stat{font-size:30px;font-weight:700;color:var(--text-color)}
+.stat-label{color:#999;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.muted{color:#999;font-size:13px;line-height:1.55}
+.weekbar{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 6px;flex-wrap:wrap}
+.weekbar button,.btn{background:transparent;color:#fff;border:1px solid var(--text-color);border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer;font-family:'Rubik',sans-serif}
+.weekbar button:hover,.btn:hover{background:var(--text-color);color:#000}
+.weekbar .range{font-size:18px;font-weight:600;min-width:230px;text-align:center}
+.summary{text-align:center;color:#bbb;font-size:14px;margin-bottom:20px}
+.summary strong{color:var(--text-color)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.day{border:1px solid #262626;border-radius:14px;background:#0b0b0b;padding:12px 10px;min-height:200px;display:flex;flex-direction:column}
+.day.today{border-color:var(--text-color);box-shadow:0 0 0 1px var(--text-color)}
+.day h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.day .date{color:#888;font-size:12px;margin:2px 0 10px}
+.day.today .date{color:var(--text-color)}
+.entry{border:1px solid #2c2c2c;border-left:3px solid var(--text-color);border-radius:10px;padding:8px;margin-bottom:8px;background:#111;font-size:13px}
+.entry.done{opacity:.55}.entry.done .entry-title{text-decoration:line-through}
+.entry-time{color:var(--text-color);font-weight:600;font-size:12px}
+.entry-title{font-weight:600;margin:2px 0;line-height:1.35}
+.entry-meta{color:#999;font-size:12px;line-height:1.45;word-break:break-word}
+.entry-meta a{color:var(--text-color)}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-bottom:5px;background:#2c2c2c;color:#ddd}
+.badge.workout{background:var(--text-color);color:#000}
+.badge.trip{background:#3b2d5c;color:#d9ccff}
+.badge.event{background:#5c3b2d;color:#ffd9cc}
+.badge.todo{background:#2d5c3b;color:#ccffd9}
+.entry-actions{display:flex;gap:6px;margin-top:7px}
+.entry-actions button{flex:1;background:transparent;border:1px solid #3a3a3a;color:#ccc;border-radius:7px;padding:4px 0;font-size:11px;cursor:pointer;font-family:'Rubik',sans-serif}
+.entry-actions button:hover{border-color:var(--text-color);color:var(--text-color)}
+.empty{color:#666;font-size:13px;font-style:italic;margin-bottom:8px}
+.add-btn{margin-top:auto;width:100%;background:transparent;border:1px dashed #3d3d3d;color:#aaa;border-radius:10px;padding:8px 0;font-size:13px;cursor:pointer;font-family:'Rubik',sans-serif}
+.add-btn:hover{border-color:var(--text-color);color:var(--text-color)}
+form.add-form{display:none;margin-top:4px}form.add-form.open{display:block}
+form label{display:block;font-size:11px;color:#999;margin:9px 0 3px;text-transform:uppercase;letter-spacing:.05em}
+form input,form select,form textarea{width:100%;background:#161616;border:1px solid #333;color:#fff;border-radius:8px;padding:8px;font-size:13px;font-family:'Rubik',sans-serif;color-scheme:dark}
+form .row{display:flex;gap:6px;margin-top:12px}
+form .row button{flex:1;border-radius:8px;padding:8px 0;font-size:13px;cursor:pointer;font-family:'Rubik',sans-serif}
+.save{background:var(--text-color);border:none;color:#000;font-weight:600}
+.cancel{background:transparent;border:1px solid #3a3a3a;color:#ccc}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.list .entry{margin:0}
+.notice{border:1px solid #333;border-radius:12px;padding:14px 16px;background:#0e0e0e;margin-top:16px}
+.notice strong{color:var(--text-color)}
+.file-label{display:inline-block;margin-top:10px}
+input[type=file]{margin-top:8px;color:#ccc;font-size:13px}
+@media(max-width:1000px){.week{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.week{grid-template-columns:1fr}.planner-head h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="container"><nav>
+<div class="logo"><a href="index.html"><span>Danielle</span> McIntosh</a></div>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="planner.html" class="active">Planner</a></li>
+</ul>
+<div class="hamburger"><div class="bar"></div></div>
+</nav></div></header>
+
+<section class="planner">
+<div class="planner-head"><h1>Planner</h1><p>Workouts, plans, to-dos, fitness, and trips — all in one place.</p></div>
+
+<div class="tabs" id="tabs">
+<button type="button" data-tab="today" class="active">Today</button>
+<button type="button" data-tab="week">Week</button>
+<button type="button" data-tab="fitness">Fitness</button>
+<button type="button" data-tab="todos">To-dos</button>
+<button type="button" data-tab="trips">Trips</button>
+<button type="button" data-tab="connect">Connect</button>
+</div>
+
+<div class="panel active" id="panel-today">
+<div class="grid" id="todayStats"></div>
+<div class="grid">
+<div class="card"><h2>Today's <span>workouts</span></h2><div id="todayWorkouts"></div></div>
+<div class="card"><h2>Today's <span>plans</span></h2><div id="todayPlans"></div></div>
+<div class="card"><h2>Open <span>to-dos</span></h2><div id="todayTodos"></div></div>
+</div>
+</div>
+
+<div class="panel" id="panel-week">
+<div class="weekbar">
+<button id="prevWeek" type="button">&larr; Prev</button>
+<div class="range" id="weekRange"></div>
+<button id="nextWeek" type="button">Next &rarr;</button>
+<button id="thisWeek" type="button">This week</button>
+</div>
+<div class="summary" id="weekSummary"></div>
+<div class="week" id="weekGrid"></div>
+</div>
+
+<div class="panel" id="panel-fitness">
+<div class="grid" id="fitnessStats"></div>
+<div class="grid">
+<div class="card"><h2>Log <span>fitness stats</span></h2>
+<form id="fitnessForm" class="add-form open">
+<label>Date</label><input name="date" type="date" required>
+<label>Steps</label><input name="steps" type="number" min="0" placeholder="e.g. 8500">
+<label>Distance (miles)</label><input name="distance" type="number" min="0" step="0.01">
+<label>Active calories</label><input name="calories" type="number" min="0">
+<label>Exercise minutes</label><input name="exercise" type="number" min="0">
+<label>Floors climbed</label><input name="floors" type="number" min="0">
+<label>Sleep (hours)</label><input name="sleep" type="number" min="0" step="0.1">
+<div class="row"><button class="save" type="submit">Save stats</button></div>
+</form></div>
+<div class="card"><h2>Import <span>stats</span></h2>
+<p class="muted">Import a CSV or JSON file with columns/keys: date, steps, distance, calories, exercise, floors, sleep. Stats you save or import stay in this browser only — nothing is uploaded.</p>
+<input type="file" id="fitnessFile" accept=".csv,.json,text/csv,application/json">
+<div class="notice"><strong>Apple Watch + StepUp:</strong> <span class="muted">StepUp reads from Apple Health, so both show the same steps, distance, and calories. A public web page can't log into Apple Health directly, so use Log/Import here — or ask Muse to refresh your stats from your synced Apple Health data.</span></div>
+</div>
+<div class="card"><h2>Recent <span>days</span></h2><div id="fitnessRecent"></div></div>
+</div>
+</div>
+
+<div class="panel" id="panel-todos">
+<div class="grid">
+<div class="card"><h2>Add a <span>to-do</span></h2>
+<form id="todoForm" class="add-form open">
+<label>To-do</label><input name="title" type="text" placeholder="What needs doing?" required>
+<label>Due date</label><input name="date" type="date">
+<label>Notes / link</label><input name="detail" type="text" placeholder="Optional">
+<div class="row"><button class="save" type="submit">Add to-do</button></div>
+</form></div>
+<div class="card" style="grid-column:span 2"><h2>All <span>to-dos</span></h2><div class="list" id="todoList"></div></div>
+</div>
+</div>
+
+<div class="panel" id="panel-trips">
+<div class="grid">
+<div class="card"><h2>Plan a <span>trip</span></h2>
+<form id="tripForm" class="add-form open">
+<label>Destination</label><input name="title" type="text" placeholder="e.g. Hawaii" required>
+<label>Start date</label><input name="date" type="date">
+<label>End date</label><input name="endDate" type="date">
+<label>Notes</label><textarea name="detail" rows="3" placeholder="Flights, hotel, places to visit, outfits..."></textarea>
+<div class="row"><button class="save" type="submit">Add trip</button></div>
+</form>
+<p class="muted" style="margin-top:12px">For full itineraries, use <a href="https://daniellem876.github.io/trip-planna-web/" style="color:var(--text-color)">Trip Planner</a>.</p>
+</div>
+<div class="card" style="grid-column:span 2"><h2>Your <span>trips</span></h2><div class="list" id="tripList"></div></div>
+</div>
+</div>
+
+<div class="panel" id="panel-connect">
+<div class="grid">
+<div class="card"><h2>Apple Watch <span>+ StepUp</span></h2>
+<p class="muted">Your Watch and StepUp both feed Apple Health, which is already synced to Muse. This page can't sign into Apple Health (Apple doesn't offer a web login for it), so fitness stats here are logged or imported in the Fitness tab — or ask Muse: "refresh my Planner fitness stats" and the latest Apple Health numbers get added for you.</p></div>
+<div class="card"><h2>Partiful</h2>
+<p class="muted">Partiful has no public API, so it can't live-sync to a web page. Two ways to get events in:</p>
+<form id="partifulForm" class="add-form open">
+<label>Event name</label><input name="title" type="text" placeholder="e.g. Birthday dinner" required>
+<label>Date</label><input name="date" type="date">
+<label>Partiful link</label><input name="link" type="url" placeholder="https://partiful.com/e/...">
+<div class="row"><button class="save" type="submit">Add to plans</button></div>
+</form>
+<p class="muted" style="margin-top:12px">Or import a calendar (.ics) file below — Partiful and Google Calendar events both export as .ics.</p></div>
+<div class="card"><h2>Import <span>calendar</span></h2>
+<p class="muted">Import an .ics file to add its events to your Week and Today plans.</p>
+<input type="file" id="icsFile" accept=".ics,text/calendar">
+<div class="notice"><strong>Your data:</strong> <span class="muted">Everything in Planner is saved in this browser's local storage. It is not uploaded anywhere and won't sync between devices.</span></div>
+<button class="btn" type="button" id="exportBtn" style="margin-top:14px">Export Planner data (JSON)</button>
+</div>
+</div>
+</div>
+
+<div class="planner-head" style="margin-top:34px"><p>Plan the week. Show up. Check it off.</p></div>
+</section>
+<script>
+const OLD_KEY='daniWorkoutPlanner.v1';
+const KEY='daniPlanner.v1';
+const FITNESS_KEY='daniPlanner.fitness.v1';
+const SEED=[
+{id:'sc-2026-11-18',date:'2026-11-18',time:'20:15',category:'workout',type:'Solidcore',title:'Signature50: Full Body',detail:'with Amina Moalin · Capitol Hill',muscle:'Full Body',done:false},
+{id:'sc-2026-11-21',date:'2026-11-21',time:'13:15',category:'workout',type:'Solidcore',title:'Signature50: Full Body',detail:'with Zainab Sajid · Capitol Hill',muscle:'Full Body',done:false},
+{id:'sc-2026-11-30',date:'2026-11-30',time:'18:15',category:'workout',type:'Solidcore',title:'Signature50: Full Body',detail:'with Michelle Condry · Capitol Hill',muscle:'Full Body',done:false},
+{id:'sc-2026-12-04-1815',date:'2026-12-04',time:'18:15',category:'workout',type:'Solidcore',title:'Signature50: Full Body',detail:'with Michelle Condry · Capitol Hill',muscle:'Full Body',done:false},
+{id:'sc-2026-12-04-1915',date:'2026-12-04',time:'19:15',category:'workout',type:'Solidcore',title:'Power30: Core + Upper Body',detail:'with Jen Harmon · Capitol Hill',muscle:'Core + Upper Body',done:false},
+{id:'sc-2026-12-05-1215',date:'2026-12-05',time:'12:15',category:'workout',type:'Solidcore',title:'Signature50: Full Body',detail:'with Zainab Sajid · Capitol Hill',muscle:'Full Body',done:false},
+{id:'sc-2026-12-05-1315',date:'2026-12-05',time:'13:15',category:'workout',type:'Solidcore',title:'Signature50: Full Body',detail:'with Zainab Sajid · Capitol Hill',muscle:'Full Body',done:false},
+{id:'sc-2026-12-08-1815',date:'2026-12-08',time:'18:15',category:'workout',type:'Solidcore',title:'Signature50: Full Body',detail:'with Laura Sim · Capitol Hill',muscle:'Full Body',done:false},
+{id:'sc-2026-12-09-2015',date:'2026-12-09',time:'20:15',category:'workout',type:'Solidcore',title:'Signature50: Full Body',detail:'with Amina Moalin · Capitol Hill',muscle:'Full Body',done:false},
+{id:'sc-2026-12-09-2115',date:'2026-12-09',time:'21:15',category:'workout',type:'Solidcore',title:'Power30: Core + Lower Body',detail:'with Peter Pereira Sampaio Silva · Capitol Hill',muscle:'Core + Lower Body',done:false}
+];
+const CATEGORIES=[['workout','Workout'],['event','Event'],['todo','To-do'],['trip','Trip'],['other','Other']];
+function uid(){return 'u'+Date.now().toString(36)+Math.floor(Math.random()*9999)}
+function load(){
+ try{const raw=localStorage.getItem(KEY);if(raw)return JSON.parse(raw)}catch(e){}
+ try{const old=localStorage.getItem(OLD_KEY);if(old){return JSON.parse(old).map(e=>({id:e.id,date:e.date,time:e.time||'',category:'workout',type:e.type||'Workout',title:e.title,detail:e.detail||'',muscle:e.muscle||'',done:!!e.done}))}}catch(e){}
+ return SEED.slice();
+}
+function loadFitness(){try{return JSON.parse(localStorage.getItem(FITNESS_KEY)||'{}')}catch(e){return{}}}
+let entries=load();let fitness=loadFitness();let weekOffset=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(entries))}catch(e){}}
+function saveFitness(){try{localStorage.setItem(FITNESS_KEY,JSON.stringify(fitness))}catch(e){}}
+function toISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function todayISO(){return toISO(new Date())}
+function fmtTime(t){if(!t)return'';const p=t.split(':');let h=parseInt(p[0],10);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+(p[1]||'00')+' '+ap}
+function fmtDate(iso){if(!iso)return'';const d=new Date(iso+'T12:00:00');return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function catLabel(c){const f=CATEGORIES.find(x=>x[0]===c);return f?f[1]:'Plan'}
+function entryHTML(e,showDate){
+ let meta='';
+ if(showDate&&e.date)meta+='<div class="entry-meta">'+fmtDate(e.date)+(e.endDate?' – '+fmtDate(e.endDate):'')+'</div>';
+ if(e.detail)meta+='<div class="entry-meta">'+esc(e.detail)+'</div>';
+ if(e.muscle)meta+='<div class="entry-meta">Muscles: '+esc(e.muscle)+'</div>';
+ if(e.link)meta+='<div class="entry-meta"><a href="'+esc(e.link)+'" target="_blank" rel="noopener">Open link</a></div>';
+ return '<div class="entry'+(e.done?' done':'')+'"><span class="badge '+esc(e.category||'other')+'">'+esc(e.type||catLabel(e.category))+'</span>'
+ +(e.time?'<div class="entry-time">'+fmtTime(e.time)+'</div>':'')
+ +'<div class="entry-title">'+esc(e.title)+'</div>'+meta
+ +'<div class="entry-actions"><button type="button" data-act="toggle" data-id="'+e.id+'">'+(e.done?'Undo':'Done')+'</button>'
+ +'<button type="button" data-act="del" data-id="'+e.id+'">Remove</button></div></div>';
+}
+function bindActions(root){
+ root.querySelectorAll('[data-act]').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=btn.getAttribute('data-id');
+  if(btn.getAttribute('data-act')==='toggle')entries=entries.map(e=>e.id===id?{...e,done:!e.done}:e);
+  else entries=entries.filter(e=>e.id!==id);
+  save();renderAll();
+ }));
+}
+function statCard(value,label){return '<div class="card"><div class="stat">'+esc(value)+'</div><div class="stat-label">'+esc(label)+'</div></div>'}
+function num(v){const n=parseFloat(v);return isNaN(n)?null:n}
+function renderToday(){
+ const t=todayISO();const f=fitness[t]||{};
+ const todays=entries.filter(e=>e.date===t);
+ document.getElementById('todayStats').innerHTML=
+  statCard(f.steps!=null?Number(f.steps).toLocaleString():'—','Steps today')+
+  statCard(f.calories!=null?f.calories:'—','Active calories')+
+  statCard(todays.filter(e=>e.category==='workout').length,'Workouts today')+
+  statCard(entries.filter(e=>e.category==='todo'&&!e.done).length,'Open to-dos');
+ const w=todays.filter(e=>e.category==='workout');
+ const p=todays.filter(e=>e.category!=='workout');
+ const todos=entries.filter(e=>e.category==='todo'&&!e.done).slice(0,6);
+ document.getElementById('todayWorkouts').innerHTML=w.length?w.map(e=>entryHTML(e)).join(''):'<div class="empty">No workout planned today.</div>';
+ document.getElementById('todayPlans').innerHTML=p.length?p.map(e=>entryHTML(e)).join(''):'<div class="empty">Nothing else planned today.</div>';
+ document.getElementById('todayTodos').innerHTML=todos.length?todos.map(e=>entryHTML(e,true)).join(''):'<div class="empty">All clear.</div>';
+ ['todayWorkouts','todayPlans','todayTodos'].forEach(id=>bindActions(document.getElementById(id)));
+}
+function weekStart(offset){const now=new Date();const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());d.setDate(d.getDate()-d.getDay()+offset*7);return d}
+function renderWeek(){
+ const start=weekStart(weekOffset);const days=[];
+ for(let i=0;i<7;i++)days.push(new Date(start.getFullYear(),start.getMonth(),start.getDate()+i));
+ document.getElementById('weekRange').textContent=start.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' – '+days[6].toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ const grid=document.getElementById('weekGrid');grid.innerHTML='';
+ let planned=0,done=0,workouts=0;
+ days.forEach(d=>{
+  const iso=toISO(d);
+  const dayEntries=entries.filter(e=>e.date===iso).sort((a,b)=>(a.time||'99')<(b.time||'99')?-1:1);
+  dayEntries.forEach(e=>{planned++;if(e.done)done++;if(e.category==='workout')workouts++});
+  const col=document.createElement('div');
+  col.className='day'+(iso===todayISO()?' today':'');
+  let html='<h3>'+d.toLocaleDateString('en-US',{weekday:'short'})+'</h3><div class="date">'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(iso===todayISO()?' · Today':'')+'</div>';
+  if(!dayEntries.length)html+='<div class="empty">Nothing planned</div>';
+  html+=dayEntries.map(e=>entryHTML(e)).join('');
+  html+='<button class="add-btn" type="button" data-add="'+iso+'">+ Add plan</button>'
+   +'<form class="add-form" id="form-'+iso+'"><label>Category</label><select name="category">'
+   +CATEGORIES.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('')
+   +'</select><label>Title</label><input name="title" type="text" placeholder="e.g. Solidcore, dinner, flight" required>'
+   +'<label>Time</label><input name="time" type="time"><label>Details</label><input name="detail" type="text" placeholder="Location, notes">'
+   +'<div class="row"><button class="save" type="submit">Save</button><button class="cancel" type="button" data-cancel="'+iso+'">Cancel</button></div></form>';
+  col.innerHTML=html;grid.appendChild(col);
+ });
+ document.getElementById('weekSummary').innerHTML='<strong>'+planned+'</strong> planned · <strong>'+done+'</strong> done · <strong>'+workouts+'</strong> workouts this week';
+ bindActions(grid);
+ grid.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>document.getElementById('form-'+b.getAttribute('data-add')).classList.add('open')));
+ grid.querySelectorAll('[data-cancel]').forEach(b=>b.addEventListener('click',()=>document.getElementById('form-'+b.getAttribute('data-cancel')).classList.remove('open')));
+ grid.querySelectorAll('.add-form').forEach(form=>form.addEventListener('submit',ev=>{
+  ev.preventDefault();const fd=new FormData(form);
+  entries.push({id:uid(),date:form.id.replace('form-',''),time:fd.get('time')||'',category:fd.get('category')||'other',type:'',title:(fd.get('title')||'').toString().trim()||'Plan',detail:(fd.get('detail')||'').toString().trim(),done:false});
+  save();renderAll();
+ }));
+}
+function renderFitness(){
+ const t=todayISO();const f=fitness[t]||{};
+ const dates=Object.keys(fitness).sort().reverse();
+ const last7=dates.slice(0,7);
+ const avgSteps=last7.length?Math.round(last7.reduce((s,d)=>s+(num(fitness[d].steps)||0),0)/last7.length):null;
+ document.getElementById('fitnessStats').innerHTML=
+  statCard(f.steps!=null?Number(f.steps).toLocaleString():'—','Steps today')+
+  statCard(f.distance!=null?f.distance+' mi':'—','Distance today')+
+  statCard(f.calories!=null?f.calories:'—','Active calories')+
+  statCard(avgSteps!=null?avgSteps.toLocaleString():'—','Avg steps (logged days)');
+ document.getElementById('fitnessRecent').innerHTML=dates.length?dates.slice(0,10).map(d=>{
+  const x=fitness[d];const bits=[];
+  if(x.steps!=null)bits.push(Number(x.steps).toLocaleString()+' steps');
+  if(x.distance!=null)bits.push(x.distance+' mi');
+  if(x.calories!=null)bits.push(x.calories+' cal');
+  if(x.exercise!=null)bits.push(x.exercise+' exercise min');
+  if(x.floors!=null)bits.push(x.floors+' floors');
+  if(x.sleep!=null)bits.push(x.sleep+'h sleep');
+  return '<div class="entry"><div class="entry-title">'+fmtDate(d)+'</div><div class="entry-meta">'+esc(bits.join(' · ')||'No stats')+'</div></div>';
+ }).join(''):'<div class="empty">No stats logged yet.</div>';
+ const dateInput=document.querySelector('#fitnessForm input[name=date]');
+ if(dateInput&&!dateInput.value)dateInput.value=t;
+}
+function renderList(id,items,emptyText){
+ const el=document.getElementById(id);
+ el.innerHTML=items.length?items.map(e=>entryHTML(e,true)).join(''):'<div class="empty">'+emptyText+'</div>';
+ bindActions(el);
+}
+function renderAll(){
+ renderToday();renderWeek();renderFitness();
+ renderList('todoList',entries.filter(e=>e.category==='todo').sort((a,b)=>(a.done-b.done)||String(a.date||'9999').localeCompare(String(b.date||'9999'))),'No to-dos yet.');
+ renderList('tripList',entries.filter(e=>e.category==='trip').sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999'))),'No trips planned yet.');
+}
+document.getElementById('tabs').addEventListener('click',ev=>{
+ const btn=ev.target.closest('[data-tab]');if(!btn)return;
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b===btn));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+btn.getAttribute('data-tab')));
+});
+document.getElementById('prevWeek').addEventListener('click',()=>{weekOffset--;renderWeek()});
+document.getElementById('nextWeek').addEventListener('click',()=>{weekOffset++;renderWeek()});
+document.getElementById('thisWeek').addEventListener('click',()=>{weekOffset=0;renderWeek()});
+document.getElementById('fitnessForm').addEventListener('submit',ev=>{
+ ev.preventDefault();const fd=new FormData(ev.target);const date=fd.get('date');if(!date)return;
+ const rec={...(fitness[date]||{})};
+ ['steps','distance','calories','exercise','floors','sleep'].forEach(k=>{const v=num(fd.get(k));if(v!=null)rec[k]=v});
+ fitness[date]=rec;saveFitness();renderAll();
+});
+document.getElementById('todoForm').addEventListener('submit',ev=>{
+ ev.preventDefault();const fd=new FormData(ev.target);
+ entries.push({id:uid(),date:fd.get('date')||'',time:'',category:'todo',type:'To-do',title:(fd.get('title')||'').toString().trim(),detail:(fd.get('detail')||'').toString().trim(),done:false});
+ save();ev.target.reset();renderAll();
+});
+document.getElementById('tripForm').addEventListener('submit',ev=>{
+ ev.preventDefault();const fd=new FormData(ev.target);
+ entries.push({id:uid(),date:fd.get('date')||'',endDate:fd.get('endDate')||'',time:'',category:'trip',type:'Trip',title:(fd.get('title')||'').toString().trim(),detail:(fd.get('detail')||'').toString().trim(),done:false});
+ save();ev.target.reset();renderAll();
+});
+document.getElementById('partifulForm').addEventListener('submit',ev=>{
+ ev.preventDefault();const fd=new FormData(ev.target);
+ entries.push({id:uid(),date:fd.get('date')||'',time:'',category:'event',type:'Partiful',title:(fd.get('title')||'').toString().trim(),detail:'',link:(fd.get('link')||'').toString().trim(),done:false});
+ save();ev.target.reset();renderAll();alert('Added to your plans.');
+});
+document.getElementById('fitnessFile').addEventListener('change',ev=>{
+ const file=ev.target.files[0];if(!file)return;
+ file.text().then(text=>{
+  let rows=[];
+  if(file.name.endsWith('.json')){const data=JSON.parse(text);rows=Array.isArray(data)?data:Object.entries(data).map(([date,v])=>({date,...v}))}
+  else{const lines=text.trim().split(/\r?\n/);const head=lines[0].split(',').map(h=>h.trim().toLowerCase());
+   rows=lines.slice(1).map(line=>{const cells=line.split(',');const o={};head.forEach((h,i)=>o[h]=(cells[i]||'').trim());return o})}
+  let count=0;
+  rows.forEach(r=>{if(!r.date)return;const rec={...(fitness[r.date]||{})};
+   ['steps','distance','calories','exercise','floors','sleep'].forEach(k=>{const v=num(r[k]);if(v!=null)rec[k]=v});
+   fitness[r.date]=rec;count++});
+  saveFitness();renderAll();alert('Imported stats for '+count+' day(s).');
+ }).catch(()=>alert('Could not read that file. Use CSV or JSON with a date column.'));
+});
+document.getElementById('icsFile').addEventListener('change',ev=>{
+ const file=ev.target.files[0];if(!file)return;
+ file.text().then(text=>{
+  const events=text.split('BEGIN:VEVENT').slice(1);let count=0;
+  events.forEach(block=>{
+   const get=name=>{const m=block.match(new RegExp('^'+name+'[^:\\r\\n]*:([^\\r\\n]+)','m'));return m?m[1].trim():''};
+   const title=get('SUMMARY');const dt=get('DTSTART');if(!title||dt.length<8)return;
+   const date=dt.slice(0,4)+'-'+dt.slice(4,6)+'-'+dt.slice(6,8);
+   const time=dt.length>=13?dt.slice(9,11)+':'+dt.slice(11,13):'';
+   entries.push({id:uid(),date,time,category:'event',type:'Calendar',title:title.replace(/\\,/g,','),detail:get('LOCATION').replace(/\\,/g,','),done:false});
+   count++;
+  });
+  save();renderAll();alert('Imported '+count+' event(s) into your plans.');
+ }).catch(()=>alert('Could not read that calendar file.'));
+});
+document.getElementById('exportBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({entries,fitness},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='planner-data.json';a.click();
+ URL.revokeObjectURL(a.href);
+});
+const hamburger=document.querySelector('.hamburger');const navList=document.querySelector('nav ul');
+if(hamburger&&navList)hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');navList.classList.toggle('active')});
+save();renderAll();
+</script>
+</body>
+</html>
