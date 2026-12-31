@@ -224,24 +224,9 @@ button:active{transform:scale(.97)}
 </div>
 
 <div class="panel" id="panel-travel">
+<div class="planner-head"><h1 style="font-size:32px">Travel</h1><p>Your upcoming trips</p></div>
 <div class="grid">
-<div class="card"><h2>Plan a <span>trip</span></h2>
-<form id="tripForm" class="add-form open">
-<label>Destination</label><input name="title" type="text" placeholder="e.g. Hawaii" required>
-<label>Start date</label><input name="date" type="date">
-<label>End date</label><input name="endDate" type="date">
-<label>Notes</label><textarea name="detail" rows="3" placeholder="Flights, hotel, places to visit, outfits..."></textarea>
-<div class="row"><button class="save" type="submit">Add trip</button></div>
-</form>
-<p class="muted" style="margin-top:12px">For full itineraries, use <a href="https://daniellem876.github.io/trip-planna-web/" style="color:var(--text-color)">Trip Planner</a>.</p>
-</div>
-<div class="card" style="grid-column:span 2"><h2>Your <span>trips</span></h2><div class="list" id="tripList"></div></div>
-</div>
-
-<h2 style="margin:28px 0 2px;font-size:20px">Upcoming <span>flights &amp; reservations</span></h2>
-
-<div class="grid">
-<div class="card"><h2>Upcoming <span>flights &amp; stays</span></h2><div id="resList" style="margin-top:12px"></div></div>
+<div class="card"><h2>Upcoming <span>trips</span></h2><div id="resList" style="margin-top:12px"></div></div>
 <div class="card"><h2>Add a <span>reservation</span></h2>
 <form id="resForm">
 <label>Type</label><select name="kind"><option value="flight">Flight</option><option value="hotel">Hotel / stay</option><option value="event">Event</option><option value="other">Other</option></select>
@@ -258,82 +243,20 @@ button:active{transform:scale(.97)}
 
 <div class="panel" id="panel-eurosummer">
 <div class="planner-head"><h1 style="font-size:32px">Euro Summer <span>2028</span></h1>
-<p>Mallorca &amp; Tuscany · June 18–25, 2028<br>Wedding in Tuscany — Saturday, June 24, 2028</p></div>
-<div class="countdown" id="countdown"></div>
-<p class="muted" style="text-align:center" id="countdownLabel"></p>
-
-
-<h2 style="margin:28px 0 2px;font-size:20px">Itinerary</h2>
-
+<p>Mallorca &amp; Tuscany · June 18–25, 2028 · Wedding Sat, June 24</p></div>
+<div class="grid" id="euroDays"></div>
+<h2 style="margin:28px 0 2px;font-size:20px">Reservation details</h2>
 <div class="grid">
-<div class="card"><div class="when">Sun Jun 18 · Day 1</div><h2>Seattle to <span>Spain</span></h2>
-<ul class="plan"><li><b>Evening</b> Depart Seattle (SEA), overnight flight, connect in Europe</li><li>Allow time for immigration + onward travel</li></ul></div>
-<div class="card"><div class="when">Mon Jun 19 · Day 2</div><h2>Arrive in <span>Palma</span></h2>
-<ul class="plan"><li><b>Afternoon</b> Land Palma (PMI), check in</li><li><b>Late afternoon</b> Pool, Old Town stroll</li><li><b>Evening</b> Waterfront dinner, keep it flexible</li></ul></div>
-<div class="card"><div class="when">Tue Jun 20 · Day 3</div><h2>Palma, <span>your pace</span></h2>
-<ul class="plan"><li><b>09:00</b> Breakfast</li><li><b>10:00</b> La Seu Cathedral + Royal Palace of La Almudaina</li><li><b>12:30</b> Arab Baths, tapas lunch</li><li><b>15:00</b> Passeig del Born shopping</li><li><b>17:00</b> Rooftop pool / spa</li><li><b>20:00</b> Rooftop dinner</li></ul></div>
-<div class="card"><div class="when">Wed Jun 21 · Day 4</div><h2>Mediterranean <span>day</span></h2>
-<ul class="plan"><li><b>09:30</b> Catamaran excursion + swimming</li><li><b>14:00</b> Beach club in Illetas, reserved sunbed</li><li><b>17:30</b> Back to hotel, refresh</li><li><b>19:30</b> Final Mallorca dinner, pack for Italy</li></ul></div>
-<div class="card"><div class="when">Thu Jun 22 · Day 5</div><h2>Mallorca to <span>Tuscany</span></h2>
-<ul class="plan"><li><b>Morning</b> Fly PMI → Pisa (PSA) or Florence (FLR)</li><li><b>Afternoon</b> Transfer near wedding venue, settle in</li><li><b>Evening</b> Italian dinner, early night</li></ul></div>
-<div class="card"><div class="when">Fri Jun 23 · Day 6</div><h2>Explore <span>Tuscany</span></h2>
-<ul class="plan"><li><b>09:00</b> Italian breakfast</li><li><b>10:30</b> Historic town near venue</li><li><b>12:30</b> Tuscan lunch, vineyard / countryside</li><li><b>16:30</b> Welcome events if scheduled</li></ul></div>
-<div class="card"><div class="when">Sat Jun 24 · Day 7</div><h2>Wedding <span>day</span></h2>
-<ul class="plan"><li>Breakfast, get ready, travel to venue, celebrate</li><li>Keep the whole day clear</li><li>Exact venue + schedule: to be confirmed</li></ul></div>
-<div class="card"><div class="when">Sun Jun 25 · Day 8</div><h2>Return to <span>Seattle</span></h2>
-<ul class="plan"><li>Check out, transfer to best departure airport</li><li>Target same-day Seattle arrival</li></ul></div>
-</div>
-<div class="notice"><strong>Flight strategy:</strong> compare an open-jaw ticket (SEA → PMI Jun 18, Italy → SEA Jun 25) and book PMI → Italy on Jun 22 separately if cheaper. Check baggage, separate-ticket risk, and connection times. Nothing is booked yet — this is the planning draft.</div>
-
-<h2 style="margin:28px 0 2px;font-size:20px">Budget &amp; <span>savings</span></h2>
-
-<div class="grid">
-<div class="card"><h2>Estimated <span>budget</span></h2>
-<table>
-<tr><th>Item</th><th class="num">USD</th></tr>
-<tr><td>International flights</td><td class="num">$1,300</td></tr>
-<tr><td>Mallorca → Italy flight</td><td class="num">$150</td></tr>
-<tr><td>Palma hotel · 3 nights × $350</td><td class="num">$1,050</td></tr>
-<tr><td>Tuscany hotel · 3 nights × $200</td><td class="num">$600</td></tr>
-<tr><td>Food and drinks</td><td class="num">$400</td></tr>
-<tr><td>Activities and excursions</td><td class="num">$250</td></tr>
-<tr><td>Ground transportation</td><td class="num">$200</td></tr>
-<tr><td>Visa and travel insurance</td><td class="num">$150</td></tr>
-<tr class="total"><td>Estimated total</td><td class="num">$4,100</td></tr>
-</table>
-<p class="muted" style="margin-top:10px">Plus a $400–$600 buffer for price changes and transfers. Shopping and wedding gift excluded. Estimates, not live quotes.</p></div>
-<div class="card"><h2>Savings <span>tracker</span></h2>
-<form id="savingsForm">
-<label>Savings goal ($)</label><input name="goal" type="number" min="0" step="50">
-<label>Saved so far ($)</label><input name="saved" type="number" min="0" step="10">
-<div class="row"><button class="save" type="submit">Update savings</button></div>
-</form>
-<div class="progress"><div id="savingsBar"></div></div>
-<p class="muted" id="savingsText"></p>
-<div class="notice"><strong>Amex Platinum:</strong> compare award seats vs cash before transferring points; check Fine Hotels + Resorts / The Hotel Collection for the Palma stay (statement credit + perks); Palma shortlist — Can Bordoy, Sant Francesc, NAKAR. Tuscany hotel waits for the venue.</div>
-</div>
-</div>
-
-<h2 style="margin:28px 0 2px;font-size:20px">Checklists</h2>
-
-<div class="grid">
-<div class="card"><h2>Booking <span>timeline</span></h2><div id="timelineList"></div></div>
-<div class="card"><h2>Visa &amp; <span>documents</span></h2><div id="visaList"></div>
-<p class="muted" style="margin-top:10px">Jamaican passport holders generally need a short-stay Schengen visa. Italy is the likely main destination (the wedding); if you're legally resident in Washington when you apply, the Italian Consulate in San Francisco covers Washington. Apply no earlier than 6 months before, at least 15 days before travel — earlier is better. Reconfirm all of this in 2027–2028, and verify U.S. reentry eligibility before booking.</p></div>
-<div class="card"><h2>Packing &amp; <span>prep</span></h2><div id="prepList"></div>
-<form id="prepForm"><label>Add an item</label><input name="item" type="text" placeholder="e.g. Wedding guest dress" required>
-<div class="row"><button class="save" type="submit">Add</button></div></form></div>
-</div>
-
-<h2 style="margin:28px 0 2px;font-size:20px">Notes &amp; <span>ideas</span></h2>
-
-<div class="grid">
-<div class="card"><h2>Add a <span>note / idea</span></h2>
-<form id="noteForm">
-<label>Note</label><textarea name="text" rows="3" placeholder="Outfit ideas, places to eat, things to book..." required></textarea>
-<div class="row"><button class="save" type="submit">Save note</button></div>
+<div class="card"><h2>Flights &amp; <span>stays</span></h2><div id="euroResList" style="margin-top:12px"></div></div>
+<div class="card"><h2>Add <span>reservation</span></h2>
+<form id="euroResForm">
+<label>Type</label><select name="kind"><option value="flight">Flight</option><option value="hotel">Hotel / stay</option><option value="event">Event</option><option value="other">Other</option></select>
+<label>Title</label><input name="title" type="text" placeholder="e.g. SEA → PMI, Can Bordoy" required>
+<label>Date</label><input name="date" type="date">
+<label>Time</label><input name="time" type="time">
+<label>Details</label><input name="detail" type="text" placeholder="Seat, check-in, address...">
+<div class="row"><button class="save" type="submit">Add reservation</button></div>
 </form></div>
-<div class="card"><h2>Your <span>notes</span></h2><div id="noteList" style="margin-top:12px"></div></div>
 </div>
 </div>
 
@@ -561,7 +484,6 @@ function renderList(id,items,emptyText){
 function renderAll(){
  renderToday();renderWeek();renderFitness();
  renderList('todoList',entries.filter(e=>e.category==='todo').sort((a,b)=>(a.done-b.done)||String(a.date||'9999').localeCompare(String(b.date||'9999'))),'No to-dos yet.');
- renderList('tripList',entries.filter(e=>e.category==='trip').sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999'))),'No trips planned yet.');
 }
 function switchTab(name){
  document.querySelectorAll('#tabs button, #bottomNav button').forEach(b=>b.classList.toggle('active',b.getAttribute('data-tab')===name));
@@ -584,11 +506,6 @@ document.getElementById('fitnessForm').addEventListener('submit',ev=>{
 document.getElementById('todoForm').addEventListener('submit',ev=>{
  ev.preventDefault();const fd=new FormData(ev.target);
  entries.push({id:uid(),date:fd.get('date')||'',time:'',category:'todo',type:'To-do',title:(fd.get('title')||'').toString().trim(),detail:(fd.get('detail')||'').toString().trim(),done:false});
- save();ev.target.reset();renderAll();
-});
-document.getElementById('tripForm').addEventListener('submit',ev=>{
- ev.preventDefault();const fd=new FormData(ev.target);
- entries.push({id:uid(),date:fd.get('date')||'',endDate:fd.get('endDate')||'',time:'',category:'trip',type:'Trip',title:(fd.get('title')||'').toString().trim(),detail:(fd.get('detail')||'').toString().trim(),done:false});
  save();ev.target.reset();renderAll();
 });
 document.getElementById('partifulForm').addEventListener('submit',ev=>{
@@ -650,121 +567,102 @@ save();renderAll();
 
 (function(){const h=location.hash.replace('#','');if(h){const btn=document.querySelector('#tabs [data-tab="'+h+'"]');if(btn)btn.click()}})();
 </script>
-<script>
-
-const EURO_KEY='daniEuroSummer2028.v1';
+<script>const EURO_KEY='daniEuroSummer2028.v1';
 const SEED_RES=[
 {id:'r1',kind:'flight',title:'DL1814 Montego Bay → Detroit',date:'2027-01-09',time:'14:14',detail:'Then DL565 Detroit → Seattle 7:59 PM – 10:02 PM'},
 {id:'r2',kind:'flight',title:'DL351 Seattle → Honolulu',date:'2027-02-09',time:'08:00',detail:'Arrives 12:37 PM · Seat 28E'},
 {id:'r3',kind:'hotel',title:'Waikiki Malia, Honolulu',date:'2027-02-09',time:'',detail:'Feb 9–11 · Standard 2 Doubles'},
 {id:'r4',kind:'flight',title:'DL673 Honolulu → Seattle',date:'2027-02-14',time:'07:00',detail:'Arrives 2:51 PM · Seat 33E'}
 ];
-const TIMELINE=[
-'Jan–Jun 2027: build points and savings; check passport expiry',
-'Jul–Sep 2027: start monitoring flights as schedules open',
-'Sep–Dec 2027: confirm wedding venue; book flexible flights and hotels',
-'Jan–Apr 2028: confirm residence and reentry; prepare visa; apply early',
-'May 2028: reserve boat trip, beach club, and ground transfers',
-'Jun 2028: recheck visa, reservations, wedding events, flight times'
+const EURO_DAYS=[
+{date:'2028-06-18',label:'Sun, Jun 18',title:'Seattle to Spain',items:['Evening: depart Seattle (SEA), overnight flight','Connect in Europe']},
+{date:'2028-06-19',label:'Mon, Jun 19',title:'Arrive in Palma',items:['Afternoon: land Palma (PMI), check in','Pool + Old Town stroll','Waterfront dinner']},
+{date:'2028-06-20',label:'Tue, Jun 20',title:'Palma',items:['La Seu Cathedral + Royal Palace','Arab Baths, tapas lunch','Passeig del Born shopping','Rooftop pool / spa','Rooftop dinner']},
+{date:'2028-06-21',label:'Wed, Jun 21',title:'Mediterranean day',items:['Catamaran excursion + swimming','Beach club in Illetas','Final Mallorca dinner, pack']},
+{date:'2028-06-22',label:'Thu, Jun 22',title:'Mallorca to Tuscany',items:['Fly PMI → Pisa (PSA) or Florence (FLR)','Transfer near wedding venue','Italian dinner, early night']},
+{date:'2028-06-23',label:'Fri, Jun 23',title:'Explore Tuscany',items:['Historic town near venue','Tuscan lunch, vineyard visit','Welcome events if scheduled']},
+{date:'2028-06-24',label:'Sat, Jun 24',title:'Wedding day',items:['Get ready, travel to venue, celebrate','Venue + schedule to be confirmed']},
+{date:'2028-06-25',label:'Sun, Jun 25',title:'Return to Seattle',items:['Check out, fly home','Target same-day Seattle arrival']}
 ];
-const VISA=[
-'Valid Jamaican passport (3+ months beyond Schengen departure)',
-'Schengen application, compliant photo, appointment/biometrics',
-'Wedding invitation, flight itinerary, accommodation reservations',
-'Proof of funds, employment, approved leave',
-'Evidence of lawful residence and U.S. reentry documentation',
-'Travel medical insurance, Schengen-compliant (€30,000 minimum)',
-'Verify visa dates, entry allowance, passport validity before departure'
-];
-const PREP=['Wedding guest outfit','Euro summer outfits','Swimsuits','Comfortable walking shoes','EU power adapter','Sunscreen'];
-function loadEuro(){try{const raw=localStorage.getItem(EURO_KEY);if(raw)return JSON.parse(raw)}catch(e){}
- return{res:SEED_RES.slice(),goal:4600,saved:0,checks:{},prep:PREP.slice(),notes:[]}}
-let euroState=load();
+function loadEuro(){try{const raw=localStorage.getItem(EURO_KEY);if(raw){const s=JSON.parse(raw);s.res=s.res||SEED_RES.slice();s.activities=s.activities||{};s.euroRes=s.euroRes||[];return s}}catch(e){}
+ return{res:SEED_RES.slice(),activities:{},euroRes:[]}}
+let euroState=loadEuro();
 function saveEuro(){try{localStorage.setItem(EURO_KEY,JSON.stringify(euroState))}catch(e){}}
 function euroUid(){return 'u'+Date.now().toString(36)+Math.floor(Math.random()*9999)}
 function euroEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function euroFmtDate(iso){if(!iso)return'';return new Date(iso+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
 function euroFmtTime(t){if(!t)return'';const p=t.split(':');let h=parseInt(p[0],10);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+(p[1]||'00')+' '+ap}
-function tick(){
- const target=new Date('2028-06-24T12:00:00');
- const diff=target-new Date();
- const el=document.getElementById('countdown');
- if(diff<=0){el.innerHTML='<div class="unit"><div class="num">Today</div><div class="lab">Wedding day</div></div>';return}
- const d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
- el.innerHTML=[[d,'days'],[h,'hours'],[m,'minutes'],[s,'seconds']].map(u=>'<div class="unit"><div class="num">'+u[0]+'</div><div class="lab">'+u[1]+'</div></div>').join('');
- document.getElementById('countdownLabel').textContent='until the wedding in Tuscany · trip starts June 18, 2028';
+function resHTML(r,attr){
+ return '<div class="entry"><span class="badge '+euroEsc(r.kind)+'">'+euroEsc(r.kind)+'</span>'
+ +'<div class="entry-title">'+euroEsc(r.title)+'</div><div class="entry-meta">'+euroFmtDate(r.date)+(r.time?' · '+euroFmtTime(r.time):'')+(r.detail?'<br>'+euroEsc(r.detail):'')+'</div>'
+ +'<div class="entry-actions"><button type="button" '+attr+'="'+r.id+'">Remove</button></div></div>';
 }
-tick();setInterval(tick,1000);
 function renderRes(){
  const today=new Date();today.setHours(0,0,0,0);
  const items=euroState.res.slice().sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999')));
  document.getElementById('resList').innerHTML=items.length?items.map(r=>{
   const past=r.date&&new Date(r.date+'T23:59:59')<today;
-  return '<div class="entry"'+(past?' style="opacity:.5"':'')+'><span class="badge '+euroEsc(r.kind)+'">'+euroEsc(r.kind)+'</span>'
-  +'<div class="t">'+euroEsc(r.title)+'</div><div class="m">'+euroFmtDate(r.date)+(r.time?' · '+euroFmtTime(r.time):'')+(r.detail?'<br>'+euroEsc(r.detail):'')+'</div>'
-  +'<div class="entry-actions"><button type="button" data-del-res="'+r.id+'">Remove</button></div></div>';
- }).join(''):'<div class="empty">No reservations yet.</div>';
+  return '<div style="'+(past?'opacity:.5':'')+'">'+resHTML(r,'data-del-res')+'</div>';
+ }).join(''):'<div class="empty">No upcoming trips yet.</div>';
  document.querySelectorAll('[data-del-res]').forEach(b=>b.addEventListener('click',()=>{
   euroState.res=euroState.res.filter(r=>r.id!==b.getAttribute('data-del-res'));saveEuro();renderRes();
+  if(typeof renderNextUp==='function')renderNextUp();
  }));
 }
 document.getElementById('resForm').addEventListener('submit',ev=>{
  ev.preventDefault();const fd=new FormData(ev.target);
  euroState.res.push({id:euroUid(),kind:fd.get('kind'),title:(fd.get('title')||'').toString().trim(),date:fd.get('date')||'',time:fd.get('time')||'',detail:(fd.get('detail')||'').toString().trim()});
- saveEuro();ev.target.reset();renderRes();
+ saveEuro();ev.target.reset();renderRes();if(typeof renderNextUp==='function')renderNextUp();
 });
-function renderSavings(){
- const goal=Number(euroState.goal)||4600,saved=Number(euroState.saved)||0;
- const pct=goal>0?Math.min(100,Math.round(saved/goal*100)):0;
- document.getElementById('savingsBar').style.width=pct+'%';
- const months=Math.max(1,Math.round((new Date('2028-06-18')-new Date())/2629800000));
- const left=Math.max(0,goal-saved);
- document.getElementById('savingsText').textContent='$'+saved.toLocaleString()+' of $'+goal.toLocaleString()+' saved ('+pct+'%). '
-  +(left>0?'About $'+Math.ceil(left/months).toLocaleString()+'/month for '+months+' months gets you there by June 2028.':'Goal reached.');
- const f=document.getElementById('savingsForm');
- f.goal.value=goal;f.saved.value=saved;
-}
-document.getElementById('savingsForm').addEventListener('submit',ev=>{
- ev.preventDefault();const fd=new FormData(ev.target);
- euroState.goal=Number(fd.get('goal'))||euroState.goal;euroState.saved=Number(fd.get('saved'))||0;
- saveEuro();renderSavings();
-});
-function renderChecks(id,items,prefix){
- const el=document.getElementById(id);
- el.innerHTML=items.map((item,i)=>{
-  const key=prefix+i;const done=!!euroState.checks[key];
-  return '<label class="check'+(done?' done':'')+'"><input type="checkbox" data-check="'+key+'"'+(done?' checked':'')+'><span>'+euroEsc(item)+'</span></label>';
+function renderEuroDays(){
+ const el=document.getElementById('euroDays');if(!el)return;
+ el.innerHTML=EURO_DAYS.map(day=>{
+  const added=euroState.activities[day.date]||[];
+  return '<div class="card"><div class="when">'+day.label+'</div><h2>'+euroEsc(day.title)+'</h2>'
+  +'<ul class="plan">'+day.items.map(i=>'<li>'+euroEsc(i)+'</li>').join('')
+  +added.map(a=>'<li>'+(a.time?'<b>'+euroFmtTime(a.time)+'</b> ':'')+euroEsc(a.title)
+    +' <a href="#" data-del-act="'+day.date+'|'+a.id+'" style="color:var(--red);font-size:12px">remove</a></li>').join('')
+  +'</ul>'
+  +'<button class="add-btn" type="button" data-add-act="'+day.date+'">+ Add activity</button>'
+  +'<form class="add-form" id="act-form-'+day.date+'">'
+  +'<label>Activity</label><input name="title" type="text" placeholder="e.g. Dinner at..." required>'
+  +'<label>Time</label><input name="time" type="time">'
+  +'<div class="row"><button class="cancel" type="button" data-cancel-act="'+day.date+'">Cancel</button><button class="save" type="submit">Add</button></div></form></div>';
  }).join('');
- el.querySelectorAll('[data-check]').forEach(box=>box.addEventListener('change',()=>{
-  euroState.checks[box.getAttribute('data-check')]=box.checked;saveEuro();renderAllChecks();
+ el.querySelectorAll('[data-add-act]').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById('act-form-'+b.getAttribute('data-add-act')).classList.add('open');
+ }));
+ el.querySelectorAll('[data-cancel-act]').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById('act-form-'+b.getAttribute('data-cancel-act')).classList.remove('open');
+ }));
+ el.querySelectorAll('form.add-form').forEach(form=>form.addEventListener('submit',ev=>{
+  ev.preventDefault();const date=form.id.replace('act-form-','');const fd=new FormData(form);
+  euroState.activities[date]=euroState.activities[date]||[];
+  euroState.activities[date].push({id:euroUid(),title:(fd.get('title')||'').toString().trim(),time:fd.get('time')||''});
+  euroState.activities[date].sort((a,b)=>String(a.time||'99').localeCompare(String(b.time||'99')));
+  saveEuro();renderEuroDays();
+ }));
+ el.querySelectorAll('[data-del-act]').forEach(a=>a.addEventListener('click',ev=>{
+  ev.preventDefault();const parts=a.getAttribute('data-del-act').split('|');
+  euroState.activities[parts[0]]=(euroState.activities[parts[0]]||[]).filter(x=>x.id!==parts[1]);
+  saveEuro();renderEuroDays();
  }));
 }
-function renderAllChecks(){
- renderChecks('timelineList',TIMELINE,'t');
- renderChecks('visaList',VISA,'v');
- renderChecks('prepList',euroState.prep,'p');
-}
-document.getElementById('prepForm').addEventListener('submit',ev=>{
- ev.preventDefault();const fd=new FormData(ev.target);
- const item=(fd.get('item')||'').toString().trim();if(!item)return;
- euroState.prep.push(item);saveEuro();ev.target.reset();renderAllChecks();
-});
-function renderNotes(){
- document.getElementById('noteList').innerHTML=euroState.notes.length?euroState.notes.map(n=>
-  '<div class="entry"><div class="m" style="color:#ddd">'+euroEsc(n.text)+'</div>'
-  +'<div class="entry-actions"><button type="button" data-del-note="'+n.id+'">Remove</button></div></div>'
- ).join(''):'<div class="empty">No notes yet.</div>';
- document.querySelectorAll('[data-del-note]').forEach(b=>b.addEventListener('click',()=>{
-  euroState.notes=euroState.notes.filter(n=>n.id!==b.getAttribute('data-del-note'));saveEuro();renderNotes();
+function renderEuroRes(){
+ const items=euroState.euroRes.slice().sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999')));
+ document.getElementById('euroResList').innerHTML=items.length?items.map(r=>resHTML(r,'data-del-eurores')).join('')
+  :'<div class="empty">No reservations yet. Add flights and stays as you book them.</div>';
+ document.querySelectorAll('[data-del-eurores]').forEach(b=>b.addEventListener('click',()=>{
+  euroState.euroRes=euroState.euroRes.filter(r=>r.id!==b.getAttribute('data-del-eurores'));saveEuro();renderEuroRes();
  }));
 }
-document.getElementById('noteForm').addEventListener('submit',ev=>{
+document.getElementById('euroResForm').addEventListener('submit',ev=>{
  ev.preventDefault();const fd=new FormData(ev.target);
- const text=(fd.get('text')||'').toString().trim();if(!text)return;
- euroState.notes.unshift({id:euroUid(),text});saveEuro();ev.target.reset();renderNotes();
+ euroState.euroRes.push({id:euroUid(),kind:fd.get('kind'),title:(fd.get('title')||'').toString().trim(),date:fd.get('date')||'',time:fd.get('time')||'',detail:(fd.get('detail')||'').toString().trim()});
+ saveEuro();ev.target.reset();renderEuroRes();
 });
-saveEuro();renderRes();renderSavings();renderAllChecks();renderNotes();if(typeof renderNextUp==='function')renderNextUp();
-
+saveEuro();renderRes();renderEuroDays();renderEuroRes();
+if(typeof renderNextUp==='function')renderNextUp();
 </script>
 </body>
 </html>
