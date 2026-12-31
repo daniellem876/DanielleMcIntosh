@@ -160,7 +160,6 @@ button:active{transform:scale(.97)}
 <button type="button" data-tab="todos">To-dos</button>
 <button type="button" data-tab="travel">Travel</button>
 <button type="button" data-tab="eurosummer">Euro Summer</button>
-<button type="button" data-tab="connect">Connect</button>
 </div>
 
 <div class="panel active" id="panel-today">
@@ -253,31 +252,7 @@ button:active{transform:scale(.97)}
 </div>
 </div>
 
-<div class="panel" id="panel-connect">
-<div class="grid">
-<div class="card"><h2>Apple Watch <span>+ StepUp</span></h2>
-<p class="muted">Your Watch and StepUp both feed Apple Health, which is already synced to Muse. This page can't sign into Apple Health (Apple doesn't offer a web login for it), so fitness stats here are logged or imported in the Fitness tab — or ask Muse: "refresh my Planner fitness stats" and the latest Apple Health numbers get added for you.</p></div>
-<div class="card"><h2>Partiful</h2>
-<p class="muted">Partiful has no public API, so it can't live-sync to a web page. Two ways to get events in:</p>
-<form id="partifulForm" class="add-form open">
-<label>Event name</label><input name="title" type="text" placeholder="e.g. Birthday dinner" required>
-<label>Date</label><input name="date" type="date">
-<label>Partiful link</label><input name="link" type="url" placeholder="https://partiful.com/e/...">
-<div class="row"><button class="save" type="submit">Add to plans</button></div>
-</form>
-<p class="muted" style="margin-top:12px">Or import a calendar (.ics) file below — Partiful and Google Calendar events both export as .ics.</p></div>
-<div class="card"><h2>Import <span>calendar</span></h2>
-<p class="muted">Import an .ics file to add its events to your Week and Today plans.</p>
-<input type="file" id="icsFile" accept=".ics,text/calendar">
-<div class="notice"><strong>Your data:</strong> <span class="muted">Everything in Planner is saved in this browser's local storage. It is not uploaded anywhere and won't sync between devices.</span></div>
-<button class="btn" type="button" id="exportBtn" style="margin-top:14px">Export Planner data (JSON)</button>
-</div>
-</div>
-</div>
-
-<div class="planner-head" style="margin-top:34px"><p>Plan the week. Show up. Check it off.</p></div>
-</section>
-<nav class="bottomnav" id="bottomNav"><button type="button" data-tab="today" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today</button><button type="button" data-tab="week" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M7 14h4M7 17h7"/></svg>Week</button><button type="button" data-tab="fitness" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Fitness</button><button type="button" data-tab="todos" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>To-dos</button><button type="button" data-tab="travel" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12 21 3l-6 18-3.5-7.5L2.5 12Z"/><path d="M11.5 13.5 21 3"/></svg>Travel</button><button type="button" data-tab="eurosummer" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>Euro</button><button type="button" data-tab="connect" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 19"/></svg>Connect</button></nav>
+<nav class="bottomnav" id="bottomNav"><button type="button" data-tab="today" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today</button><button type="button" data-tab="week" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M7 14h4M7 17h7"/></svg>Week</button><button type="button" data-tab="fitness" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Fitness</button><button type="button" data-tab="todos" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>To-dos</button><button type="button" data-tab="travel" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12 21 3l-6 18-3.5-7.5L2.5 12Z"/><path d="M11.5 13.5 21 3"/></svg>Travel</button><button type="button" data-tab="eurosummer" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>Euro</button></nav>
 <button class="fab" id="fab" type="button" aria-label="Quick add">+</button>
 <div class="sheet-backdrop" id="sheetBackdrop"></div>
 <div class="sheet" id="quickSheet">
@@ -489,11 +464,6 @@ document.getElementById('todoForm').addEventListener('submit',ev=>{
  entries.push({id:uid(),date:fd.get('date')||'',time:'',category:'todo',type:'To-do',title:(fd.get('title')||'').toString().trim(),detail:(fd.get('detail')||'').toString().trim(),done:false});
  save();ev.target.reset();renderAll();
 });
-document.getElementById('partifulForm').addEventListener('submit',ev=>{
- ev.preventDefault();const fd=new FormData(ev.target);
- entries.push({id:uid(),date:fd.get('date')||'',time:'',category:'event',type:'Partiful',title:(fd.get('title')||'').toString().trim(),detail:'',link:(fd.get('link')||'').toString().trim(),done:false});
- save();ev.target.reset();renderAll();alert('Added to your plans.');
-});
 document.getElementById('fitnessFile').addEventListener('change',ev=>{
  const file=ev.target.files[0];if(!file)return;
  file.text().then(text=>{
@@ -507,21 +477,6 @@ document.getElementById('fitnessFile').addEventListener('change',ev=>{
    fitness[r.date]=rec;count++});
   saveFitness();renderAll();alert('Imported stats for '+count+' day(s).');
  }).catch(()=>alert('Could not read that file. Use CSV or JSON with a date column.'));
-});
-document.getElementById('icsFile').addEventListener('change',ev=>{
- const file=ev.target.files[0];if(!file)return;
- file.text().then(text=>{
-  const events=text.split('BEGIN:VEVENT').slice(1);let count=0;
-  events.forEach(block=>{
-   const get=name=>{const m=block.match(new RegExp('^'+name+'[^:\\r\\n]*:([^\\r\\n]+)','m'));return m?m[1].trim():''};
-   const title=get('SUMMARY');const dt=get('DTSTART');if(!title||dt.length<8)return;
-   const date=dt.slice(0,4)+'-'+dt.slice(4,6)+'-'+dt.slice(6,8);
-   const time=dt.length>=13?dt.slice(9,11)+':'+dt.slice(11,13):'';
-   entries.push({id:uid(),date,time,category:'event',type:'Calendar',title:title.replace(/\\,/g,','),detail:get('LOCATION').replace(/\\,/g,','),done:false});
-   count++;
-  });
-  save();renderAll();alert('Imported '+count+' event(s) into your plans.');
- }).catch(()=>alert('Could not read that calendar file.'));
 });
 document.getElementById('exportBtn').addEventListener('click',()=>{
  const blob=new Blob([JSON.stringify({entries,fitness},null,2)],{type:'application/json'});
