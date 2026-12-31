@@ -165,6 +165,7 @@ button:active{transform:scale(.97)}
 <div class="panel active" id="panel-today">
 <div class="grid"><div class="card"><h2>Activity</h2><div id="todayRings"></div></div>
 <div class="card"><h2>Next up</h2><div id="nextUp" style="margin-top:10px"></div></div></div>
+<div class="grid" id="todayStats"></div>
 </div>
 
 <div class="panel" id="panel-week">
@@ -326,6 +327,13 @@ function renderToday(){
  const t=todayISO();const f=fitness[t]||{};
  const todays=entries.filter(e=>e.date===t);
  renderRings(f);renderNextUp();
+ document.getElementById('todayStats').innerHTML=
+  statCard(f.steps!=null?Number(f.steps).toLocaleString():'—','Steps today')+
+  statCard(f.distance!=null?f.distance+' mi':'—','Distance')+
+  statCard(f.calories!=null?f.calories:'—','Active calories')+
+  statCard(f.exercise!=null?f.exercise+' min':'—','Exercise')+
+  statCard(f.floors!=null?f.floors:'—','Floors climbed')+
+  statCard(f.sleep!=null?f.sleep+'h':'—','Sleep');
 }
 function ring(r,color,pct){
  const c=2*Math.PI*r;const filled=Math.min(1,pct)*c;
