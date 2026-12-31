@@ -152,7 +152,7 @@ button:active{transform:scale(.97)}
 </nav></div></header>
 
 <section class="planner">
-<div class="planner-head"><h1>Planner</h1><p>Workouts, plans, fitness, travel — all in one place.</p></div>
+<div class="planner-head"><h1>Planner</h1></div>
 
 <div class="tabs" id="tabs">
 <button type="button" data-tab="today" class="active">Today</button>
@@ -646,8 +646,6 @@ save();renderAll();
   entries.push({id:uid(),date:fd.get('date')||todayISO(),time:fd.get('time')||'',category:fd.get('category')||'other',type:'',title:(fd.get('title')||'').toString().trim(),detail:(fd.get('detail')||'').toString().trim(),done:false});
   save();ev.target.reset();close();renderAll();
  });
- const head=document.querySelector('.planner-head p');
- if(head)head.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' · Workouts, plans, fitness, travel — all in one place.';
 })();
 
 (function(){const h=location.hash.replace('#','');if(h){const btn=document.querySelector('#tabs [data-tab="'+h+'"]');if(btn)btn.click()}})();
