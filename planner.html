@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Planner">
 <title>Planner</title>
 <style>
 :root{--blue:#007aff;--green:#34c759;--orange:#ff9500;--purple:#af52de;--red:#ff3b30;--bg:#f2f2f7;--card:#fff;--text:#000;--secondary:#8e8e93;--separator:rgba(60,60,67,.12);--fill:rgba(120,120,128,.12)}
@@ -99,6 +104,40 @@ tr.total td{font-weight:700;border-top:1px solid var(--separator)}
 h2[style]{color:var(--text)}
 @media(max-width:1000px){.week{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.week{grid-template-columns:1fr}.planner-head h1{font-size:30px}.countdown .unit{min-width:68px;padding:12px 8px}.countdown .num{font-size:26px}nav ul{gap:16px}}
+
+.tabs{position:sticky;top:10px;z-index:50;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.panel.active{animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+button:active{transform:scale(.97)}
+.card{transition:transform .15s ease}
+.rings-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.rings-legend{flex:1;min-width:180px}
+.rings-legend .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:.5px solid var(--separator);font-size:15px}
+.rings-legend .row:last-child{border-bottom:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.chip{display:inline-block;background:rgba(0,122,255,.14);color:var(--blue);font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:14px}
+.chart .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart .bar{width:100%;max-width:34px;background:var(--blue);border-radius:6px 6px 2px 2px;min-height:3px;transition:height .4s ease}
+.chart .bar.today{background:var(--green)}
+.chart .bar-lab{color:var(--secondary);font-size:11px}
+.bottomnav{display:none}
+.fab{position:fixed;right:20px;bottom:calc(86px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;border:none;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,122,255,.4);z-index:60;font-family:inherit}
+.sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:70;display:none}
+.sheet-backdrop.open{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));z-index:71;transform:translateY(105%);transition:transform .3s ease;max-width:560px;margin:0 auto}
+.sheet.open{transform:none}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:var(--fill);margin:0 auto 14px}
+.sheet h2{font-size:20px;font-weight:700;margin-bottom:4px}
+@media(max-width:700px){
+ .tabs{display:none}
+ .planner{padding-bottom:120px}
+ .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid var(--separator);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bottomnav button{flex:1;background:none;border:none;color:var(--secondary);font-family:inherit;font-size:10px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+ .bottomnav button svg{width:24px;height:24px}
+ .bottomnav button.active{color:var(--blue)}
+}
+@media(min-width:701px){.fab{bottom:28px}}
 </style>
 </head>
 <body>
@@ -126,6 +165,8 @@ h2[style]{color:var(--text)}
 </div>
 
 <div class="panel active" id="panel-today">
+<div class="grid"><div class="card"><h2>Activity</h2><div id="todayRings"></div></div>
+<div class="card"><h2>Next up</h2><div id="nextUp" style="margin-top:10px"></div></div></div>
 <div class="grid" id="todayStats"></div>
 <div class="grid">
 <div class="card"><h2>Today's <span>workouts</span></h2><div id="todayWorkouts"></div></div>
@@ -147,6 +188,7 @@ h2[style]{color:var(--text)}
 
 <div class="panel" id="panel-fitness">
 <div class="grid" id="fitnessStats"></div>
+<div class="grid"><div class="card"><h2>Steps · last 7 days</h2><div id="stepsChart"></div></div></div>
 <div class="grid">
 <div class="card"><h2>Log <span>fitness stats</span></h2>
 <form id="fitnessForm" class="add-form open">
@@ -319,6 +361,21 @@ h2[style]{color:var(--text)}
 
 <div class="planner-head" style="margin-top:34px"><p>Plan the week. Show up. Check it off.</p></div>
 </section>
+<nav class="bottomnav" id="bottomNav"><button type="button" data-tab="today" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today</button><button type="button" data-tab="week" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M7 14h4M7 17h7"/></svg>Week</button><button type="button" data-tab="fitness" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Fitness</button><button type="button" data-tab="todos" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>To-dos</button><button type="button" data-tab="travel" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12 21 3l-6 18-3.5-7.5L2.5 12Z"/><path d="M11.5 13.5 21 3"/></svg>Travel</button><button type="button" data-tab="eurosummer" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>Euro</button><button type="button" data-tab="connect" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 19"/></svg>Connect</button></nav>
+<button class="fab" id="fab" type="button" aria-label="Quick add">+</button>
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="sheet" id="quickSheet">
+<div class="grab"></div>
+<h2>Quick add</h2>
+<form id="quickForm">
+<label>Category</label><select name="category"><option value="workout">Workout</option><option value="event">Event</option><option value="todo">To-do</option><option value="trip">Trip</option><option value="other">Other</option></select>
+<label>Title</label><input name="title" type="text" placeholder="What's the plan?" required>
+<label>Date</label><input name="date" type="date">
+<label>Time</label><input name="time" type="time">
+<label>Details</label><input name="detail" type="text" placeholder="Location, notes">
+<div class="row"><button class="cancel" type="button" id="quickCancel">Cancel</button><button class="save" type="submit">Add</button></div>
+</form>
+</div>
 <script>
 const OLD_KEY='daniWorkoutPlanner.v1';
 const KEY='daniPlanner.v1';
@@ -389,6 +446,40 @@ function renderToday(){
  document.getElementById('todayPlans').innerHTML=p.length?p.map(e=>entryHTML(e)).join(''):'<div class="empty">Nothing else planned today.</div>';
  document.getElementById('todayTodos').innerHTML=todos.length?todos.map(e=>entryHTML(e,true)).join(''):'<div class="empty">All clear.</div>';
  ['todayWorkouts','todayPlans','todayTodos'].forEach(id=>bindActions(document.getElementById(id)));
+ renderRings(f);renderNextUp();
+}
+function ring(r,color,pct){
+ const c=2*Math.PI*r;const filled=Math.min(1,pct)*c;
+ return '<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="var(--fill)" stroke-width="11"/>'
+ +'<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+filled+' '+c+'" transform="rotate(-90 60 60)"/>';
+}
+function renderRings(f){
+ const steps=num(f.steps)||0,ex=num(f.exercise)||0,cal=num(f.calories)||0;
+ const el=document.getElementById('todayRings');if(!el)return;
+ el.innerHTML='<div class="rings-wrap"><svg width="120" height="120" viewBox="0 0 120 120">'
+ +ring(50,'#fa114f',steps/10000)+ring(37,'#a6ff00',ex/30)+ring(24,'#04c7dd',cal/500)+'</svg>'
+ +'<div class="rings-legend">'
+ +'<div class="row"><span><span class="dot" style="background:#fa114f"></span>Steps</span><strong>'+steps.toLocaleString()+'<span style="color:var(--secondary);font-weight:400"> / 10,000</span></strong></div>'
+ +'<div class="row"><span><span class="dot" style="background:#a6ff00"></span>Exercise</span><strong>'+ex+'<span style="color:var(--secondary);font-weight:400"> / 30 min</span></strong></div>'
+ +'<div class="row"><span><span class="dot" style="background:#04c7dd"></span>Calories</span><strong>'+cal+'<span style="color:var(--secondary);font-weight:400"> / 500</span></strong></div>'
+ +'</div></div>'+(steps||ex||cal?'':'<p class="muted" style="margin-top:10px">Log today\'s stats in Fitness to close your rings.</p>');
+}
+function daysUntil(iso){
+ const d=Math.round((new Date(iso+'T12:00:00')-new Date(todayISO()+'T12:00:00'))/86400000);
+ return d===0?'today':d===1?'tomorrow':'in '+d+' days';
+}
+function renderNextUp(){
+ const el=document.getElementById('nextUp');if(!el)return;
+ const upcoming=entries.filter(e=>e.date&&e.date>=todayISO()&&!e.done)
+  .sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,3);
+ let html=upcoming.map(e=>'<div class="entry"><span class="badge '+esc(e.category||'other')+'">'+esc(e.type||catLabel(e.category))+'</span><span class="chip">'+daysUntil(e.date)+'</span>'
+  +'<div class="entry-title">'+esc(e.title)+'</div><div class="entry-meta">'+fmtDate(e.date)+(e.time?' · '+fmtTime(e.time):'')+'</div></div>').join('');
+ if(typeof euroState!=='undefined'&&euroState.res){
+  const res=euroState.res.filter(r=>r.date&&r.date>=todayISO()).sort((a,b)=>String(a.date).localeCompare(String(b.date)))[0];
+  if(res)html+='<div class="entry"><span class="badge '+esc(res.kind)+'">'+esc(res.kind)+'</span><span class="chip">'+daysUntil(res.date)+'</span>'
+   +'<div class="entry-title">'+esc(res.title)+'</div><div class="entry-meta">'+fmtDate(res.date)+(res.time?' · '+fmtTime(res.time):'')+'</div></div>';
+ }
+ el.innerHTML=html||'<div class="empty">Nothing coming up. Tap + to add a plan.</div>';
 }
 function weekStart(offset){const now=new Date();const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());d.setDate(d.getDate()-d.getDay()+offset*7);return d}
 function renderWeek(){
@@ -444,8 +535,23 @@ function renderFitness(){
   if(x.sleep!=null)bits.push(x.sleep+'h sleep');
   return '<div class="entry"><div class="entry-title">'+fmtDate(d)+'</div><div class="entry-meta">'+esc(bits.join(' · ')||'No stats')+'</div></div>';
  }).join(''):'<div class="empty">No stats logged yet.</div>';
+ renderStepsChart();
  const dateInput=document.querySelector('#fitnessForm input[name=date]');
  if(dateInput&&!dateInput.value)dateInput.value=t;
+}
+
+function renderStepsChart(){
+ const el=document.getElementById('stepsChart');if(!el)return;
+ const days=[];
+ for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+ const vals=days.map(d=>(fitness[toISO(d)]&&num(fitness[toISO(d)].steps))||0);
+ const max=Math.max(10000,...vals);
+ el.innerHTML='<div class="chart">'+days.map((d,i)=>{
+  const h=Math.max(3,Math.round(vals[i]/max*100));
+  return '<div class="bar-wrap"><div class="bar'+(i===6?' today':'')+'" style="height:'+h+'%" title="'+vals[i].toLocaleString()+' steps"></div>'
+  +'<div class="bar-lab">'+d.toLocaleDateString('en-US',{weekday:'narrow'})+'</div></div>';
+ }).join('')+'</div>'
+ +(vals.some(v=>v)?'':'<p class="muted">Log steps in Fitness and your week shows up here.</p>');
 }
 function renderList(id,items,emptyText){
  const el=document.getElementById(id);
@@ -457,11 +563,15 @@ function renderAll(){
  renderList('todoList',entries.filter(e=>e.category==='todo').sort((a,b)=>(a.done-b.done)||String(a.date||'9999').localeCompare(String(b.date||'9999'))),'No to-dos yet.');
  renderList('tripList',entries.filter(e=>e.category==='trip').sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999'))),'No trips planned yet.');
 }
-document.getElementById('tabs').addEventListener('click',ev=>{
- const btn=ev.target.closest('[data-tab]');if(!btn)return;
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b===btn));
- document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+btn.getAttribute('data-tab')));
-});
+function switchTab(name){
+ document.querySelectorAll('#tabs button, #bottomNav button').forEach(b=>b.classList.toggle('active',b.getAttribute('data-tab')===name));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+ try{history.replaceState(null,'','#'+name)}catch(e){}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+['tabs','bottomNav'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('click',ev=>{
+ const btn=ev.target.closest('[data-tab]');if(btn)switchTab(btn.getAttribute('data-tab'));
+})});
 document.getElementById('prevWeek').addEventListener('click',()=>{weekOffset--;renderWeek()});
 document.getElementById('nextWeek').addEventListener('click',()=>{weekOffset++;renderWeek()});
 document.getElementById('thisWeek').addEventListener('click',()=>{weekOffset=0;renderWeek()});
@@ -523,6 +633,23 @@ document.getElementById('exportBtn').addEventListener('click',()=>{
 const hamburger=document.querySelector('.hamburger');const navList=document.querySelector('nav ul');
 if(hamburger&&navList)hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');navList.classList.toggle('active')});
 save();renderAll();
+(function(){
+ const sheet=document.getElementById('quickSheet'),back=document.getElementById('sheetBackdrop');
+ function open(){sheet.classList.add('open');back.classList.add('open');
+  const d=document.querySelector('#quickForm input[name=date]');if(d&&!d.value)d.value=todayISO();}
+ function close(){sheet.classList.remove('open');back.classList.remove('open')}
+ document.getElementById('fab').addEventListener('click',open);
+ document.getElementById('quickCancel').addEventListener('click',close);
+ back.addEventListener('click',close);
+ document.getElementById('quickForm').addEventListener('submit',ev=>{
+  ev.preventDefault();const fd=new FormData(ev.target);
+  entries.push({id:uid(),date:fd.get('date')||todayISO(),time:fd.get('time')||'',category:fd.get('category')||'other',type:'',title:(fd.get('title')||'').toString().trim(),detail:(fd.get('detail')||'').toString().trim(),done:false});
+  save();ev.target.reset();close();renderAll();
+ });
+ const head=document.querySelector('.planner-head p');
+ if(head)head.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' · Workouts, plans, fitness, travel — all in one place.';
+})();
+
 (function(){const h=location.hash.replace('#','');if(h){const btn=document.querySelector('#tabs [data-tab="'+h+'"]');if(btn)btn.click()}})();
 </script>
 <script>
@@ -638,7 +765,7 @@ document.getElementById('noteForm').addEventListener('submit',ev=>{
  const text=(fd.get('text')||'').toString().trim();if(!text)return;
  euroState.notes.unshift({id:euroUid(),text});saveEuro();ev.target.reset();renderNotes();
 });
-saveEuro();renderRes();renderSavings();renderAllChecks();renderNotes();
+saveEuro();renderRes();renderSavings();renderAllChecks();renderNotes();if(typeof renderNextUp==='function')renderNextUp();
 
 </script>
 </body>
