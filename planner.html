@@ -486,9 +486,6 @@ document.getElementById('fitnessFile').addEventListener('change',ev=>{
   saveFitness();renderAll();alert('Imported stats for '+count+' day(s).');
  }).catch(()=>alert('Could not read that file. Use CSV or JSON with a date column.'));
 });
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='planner-data.json';a.click();
- URL.revokeObjectURL(a.href);
-});
 const hamburger=document.querySelector('.hamburger');const navList=document.querySelector('nav ul');
 if(hamburger&&navList)hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');navList.classList.toggle('active')});
 save();renderAll();
