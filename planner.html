@@ -478,8 +478,6 @@ document.getElementById('fitnessFile').addEventListener('change',ev=>{
   saveFitness();renderAll();alert('Imported stats for '+count+' day(s).');
  }).catch(()=>alert('Could not read that file. Use CSV or JSON with a date column.'));
 });
-document.getElementById('exportBtn').addEventListener('click',()=>{
- const blob=new Blob([JSON.stringify({entries,fitness},null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='planner-data.json';a.click();
  URL.revokeObjectURL(a.href);
 });
