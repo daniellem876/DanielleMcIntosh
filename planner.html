@@ -166,12 +166,6 @@ button:active{transform:scale(.97)}
 <div class="panel active" id="panel-today">
 <div class="grid"><div class="card"><h2>Activity</h2><div id="todayRings"></div></div>
 <div class="card"><h2>Next up</h2><div id="nextUp" style="margin-top:10px"></div></div></div>
-<div class="grid" id="todayStats"></div>
-<div class="grid">
-<div class="card"><h2>Today's <span>workouts</span></h2><div id="todayWorkouts"></div></div>
-<div class="card"><h2>Today's <span>plans</span></h2><div id="todayPlans"></div></div>
-<div class="card"><h2>Open <span>to-dos</span></h2><div id="todayTodos"></div></div>
-</div>
 </div>
 
 <div class="panel" id="panel-week">
@@ -356,18 +350,6 @@ function num(v){const n=parseFloat(v);return isNaN(n)?null:n}
 function renderToday(){
  const t=todayISO();const f=fitness[t]||{};
  const todays=entries.filter(e=>e.date===t);
- document.getElementById('todayStats').innerHTML=
-  statCard(f.steps!=null?Number(f.steps).toLocaleString():'—','Steps today')+
-  statCard(f.calories!=null?f.calories:'—','Active calories')+
-  statCard(todays.filter(e=>e.category==='workout').length,'Workouts today')+
-  statCard(entries.filter(e=>e.category==='todo'&&!e.done).length,'Open to-dos');
- const w=todays.filter(e=>e.category==='workout');
- const p=todays.filter(e=>e.category!=='workout');
- const todos=entries.filter(e=>e.category==='todo'&&!e.done).slice(0,6);
- document.getElementById('todayWorkouts').innerHTML=w.length?w.map(e=>entryHTML(e)).join(''):'<div class="empty">No workout planned today.</div>';
- document.getElementById('todayPlans').innerHTML=p.length?p.map(e=>entryHTML(e)).join(''):'<div class="empty">Nothing else planned today.</div>';
- document.getElementById('todayTodos').innerHTML=todos.length?todos.map(e=>entryHTML(e,true)).join(''):'<div class="empty">All clear.</div>';
- ['todayWorkouts','todayPlans','todayTodos'].forEach(id=>bindActions(document.getElementById(id)));
  renderRings(f);renderNextUp();
 }
 function ring(r,color,pct){
